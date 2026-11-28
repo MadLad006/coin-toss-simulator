@@ -1,15 +1,14 @@
 from random import randint
 
 def main():
-
     try:
         tosses = int(input("How many tosses do you want to run? : ").replace(",", ""))
-
-        if tosses <= 0:
-            print("Please enter a positive integer.")
-            return
     except ValueError:
         print("Invalid input. Please enter a positive integer.")
+        return
+
+    if tosses <= 0:
+        print("Please enter a positive integer.")
         return
 
     results = coin_toss(tosses)
@@ -35,13 +34,13 @@ def coin_toss(tosses):
 
 
 def print_results(heads_count, tails_count, heads_perc, tails_perc, delta, delta_perc):
-    
     print(f"Number of times heads was tossed: {heads_count:,}")
     print(f"Number of times tails was tossed: {tails_count:,}")
     print(f"Percentage of times heads was tossed: {heads_perc:.5f}%")
     print(f"Percentage of times tails was tossed: {tails_perc:.5f}%")
     print(f"Delta: {delta:,}")
     print(f"Delta percentage: {delta_perc:.7f}%")
+
 
 if __name__ == "__main__":
     main()
